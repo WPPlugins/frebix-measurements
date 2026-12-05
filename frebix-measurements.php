@@ -3,7 +3,7 @@
  * Plugin Name: Frebix Measurements
  * Plugin URI: https://frebix.com
  * Description: Customers enter their body measurements on made-to-measure products; they are saved per cart line and shown on the order, in emails and in admin.
- * Version: 2.2.5
+ * Version: 2.2.6
  * Requires at least: 6.4
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -39,7 +39,7 @@ if (defined('FREBIX_MEASUREMENTS_PATH')) {
 }
 
 // Define plugin constants
-define('FREBIX_MEASUREMENTS_VERSION', '2.2.5');
+define('FREBIX_MEASUREMENTS_VERSION', '2.2.6');
 define('FREBIX_MEASUREMENTS_PATH', plugin_dir_path(__FILE__));
 define('FREBIX_MEASUREMENTS_URL', plugin_dir_url(__FILE__));
 define('FREBIX_MEASUREMENTS_FILE', __FILE__);

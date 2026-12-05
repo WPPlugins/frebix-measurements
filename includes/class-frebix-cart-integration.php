@@ -491,10 +491,11 @@ class Frebix_Measurements_Cart {
                 if ($saved) {
                     $profile = $saved;
                 } else {
+                    $max    = Frebix_Measurements::max_profiles();
                     $notice = sprintf(
                         /* translators: %d: the most sets of measurements a customer can keep. */
-                        __('Your account already holds %d sets of measurements, so this one was used for this item only.', 'frebix-measurements'),
-                        Frebix_Measurements::max_profiles()
+                        _n('Your account already holds %d set of measurements, so this one was used for this item only.', 'Your account already holds %d sets of measurements, so this one was used for this item only.', $max, 'frebix-measurements'),
+                        $max
                     );
                 }
             }

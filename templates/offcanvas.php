@@ -102,10 +102,11 @@ $style_vars = sprintf(
                         <input type="text" id="frebix-profile-name" name="profile_name" class="fxm-text frebix-profile-name" maxlength="60" autocomplete="off" placeholder="<?php esc_attr_e('For example: Me, My son', 'frebix-measurements'); ?>" aria-describedby="frebix-profile-help">
                         <p class="fxm-help" id="frebix-profile-help">
                             <?php
+                            $frebix_max = (int) Frebix_Measurements::max_profiles();
                             printf(
                                 /* translators: %d: how many sets of measurements a customer can keep. */
-                                esc_html__('Keep up to %d sets of measurements in your account.', 'frebix-measurements'),
-                                (int) Frebix_Measurements::max_profiles()
+                                esc_html(_n('Keep %d set of measurements in your account.', 'Keep up to %d sets of measurements in your account.', $frebix_max, 'frebix-measurements')),
+                                (int) $frebix_max
                             );
                             ?>
                         </p>
