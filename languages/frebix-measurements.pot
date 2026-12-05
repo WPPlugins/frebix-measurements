@@ -1,0 +1,1166 @@
+# Copyright (C) 2026 Frebix by Qloudtel
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Frebix Measurements 2.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/frebix-measurements\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-27T10:26:57+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: frebix-measurements\n"
+
+#. Plugin Name of the plugin
+#: frebix-measurements.php
+#: includes/class-frebix-privacy.php:234
+msgid "Frebix Measurements"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: frebix-measurements.php
+msgid "https://frebix.com"
+msgstr ""
+
+#. Description of the plugin
+#: frebix-measurements.php
+msgid "Customers enter their body measurements on made-to-measure products; they are saved per cart line and shown on the order, in emails and in admin."
+msgstr ""
+
+#. Author of the plugin
+#: frebix-measurements.php
+msgid "Frebix by Qloudtel"
+msgstr ""
+
+#: includes/class-frebix-account.php:76
+#: includes/class-frebix-account.php:82
+#: includes/class-frebix-account.php:88
+#: includes/class-frebix-cart-integration.php:521
+#: includes/class-frebix-measurements.php:156
+msgid "My measurements"
+msgstr ""
+
+#: includes/class-frebix-account.php:113
+#: includes/class-frebix-measurements.php:597
+msgid "Your measurements"
+msgstr ""
+
+#: includes/class-frebix-account.php:134
+msgid "You have no saved measurements yet. They are saved here when you enter them on a product page with \"Save to my account\" ticked."
+msgstr ""
+
+#: includes/class-frebix-account.php:136
+msgid "To change a set, open any product that takes measurements, choose the set and save it again."
+msgstr ""
+
+#: includes/class-frebix-account.php:142
+msgid "Default"
+msgstr ""
+
+#: includes/class-frebix-account.php:160
+msgid "Make default"
+msgstr ""
+
+#: includes/class-frebix-account.php:162
+msgid "Delete"
+msgstr ""
+
+#: includes/class-frebix-account.php:185
+msgid "Default measurements changed."
+msgstr ""
+
+#: includes/class-frebix-account.php:191
+#: includes/class-frebix-account.php:193
+msgid "Measurements deleted."
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:37
+#: includes/class-frebix-admin-interface.php:125
+#: includes/class-frebix-admin-interface.php:608
+#: includes/class-frebix-display-settings.php:19
+#: includes/class-frebix-order-handler.php:263
+#: templates/offcanvas.php:128
+msgid "Measurements"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:40
+msgid "Customer measurements for made-to-measure clothing"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:47
+#: includes/class-frebix-admin-interface.php:64
+msgid "Fields"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:54
+#: includes/class-frebix-admin-interface.php:65
+msgid "Customers"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:63
+#: includes/class-frebix-admin-interface.php:216
+msgid "Settings"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:106
+#: includes/class-frebix-measurements.php:444
+msgid "Saving…"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:107
+#: includes/class-frebix-admin-interface.php:730
+msgid "Settings saved"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:108
+#: includes/class-frebix-admin-interface.php:803
+msgid "Fields saved"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:109
+#: includes/class-frebix-measurements.php:447
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:110
+msgid "Could not reach the site. Check your connection and try again."
+msgstr ""
+
+#. translators: %s: HTTP status code.
+#: includes/class-frebix-admin-interface.php:112
+#, php-format
+msgid "The site answered with an error (%s)."
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:113
+#: includes/class-frebix-admin-interface.php:798
+msgid "Add at least one field."
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:114
+#: includes/class-frebix-admin-interface.php:529
+msgid "Click again to remove"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:115
+#: includes/class-frebix-admin-interface.php:486
+msgid "Field name"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:116
+#: includes/class-frebix-admin-interface.php:491
+msgid "Group"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:117
+#: includes/class-frebix-admin-interface.php:495
+msgid "Placeholder"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:118
+#: includes/class-frebix-admin-interface.php:502
+msgid "Min"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:119
+#: includes/class-frebix-admin-interface.php:506
+msgid "Max"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:120
+#: includes/class-frebix-admin-interface.php:519
+msgid "Required"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:121
+#: includes/class-frebix-admin-interface.php:524
+msgid "Help text"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:122
+#: includes/class-frebix-admin-interface.php:529
+msgid "Remove"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:123
+#: includes/class-frebix-admin-interface.php:487
+msgid "e.g. Bust"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:124
+#: includes/class-frebix-admin-interface.php:492
+msgid "e.g. Upper body"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:126
+#: includes/class-frebix-admin-interface.php:510
+msgid "Picture"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:217
+msgid "Settings sections"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:219
+#: includes/class-frebix-measurements.php:163
+msgid "General"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:222
+msgid "Button"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:225
+msgid "Panel"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:228
+msgid "Display"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:231
+msgid "Advanced"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:236
+msgid "Licence"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:247
+#: templates/offcanvas.php:73
+msgid "Units"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:248
+msgid "Choose the default unit used across the store. This affects how measurements are stored and displayed."
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:253
+msgid "Inches"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:254
+msgid "Values stored in inches (in)"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:259
+msgid "Centimeters"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:260
+msgid "Values stored in centimeters (cm)"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:267
+msgid "Let customers switch units in the panel"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:269
+msgid "Customers see a cm / in switch in the panel. Their values are saved in the unit they chose and shown with that unit on the order."
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:277
+msgid "Button Appearance"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:280
+msgid "Button Text"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:285
+msgid "Position on Product Page"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:287
+msgid "Before Variations"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:288
+msgid "After Variations"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:289
+msgid "Before Add to Cart"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:290
+msgid "After Add to Cart"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:291
+msgid "After Short Description"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:292
+msgid "After Product Summary"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:298
+msgid "Background Color"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:303
+msgid "Text Color"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:310
+msgid "Border Radius (px)"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:315
+msgid "Width (%)"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:326
+msgid "Offcanvas Panel"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:329
+msgid "Panel Title"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:334
+msgid "Panel Width (px)"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:339
+msgid "Save Button Text"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:348
+msgid "Where Measurements Appear"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:353
+msgid "All Products"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:354
+msgid "Show measurement button on every product"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:359
+msgid "Selected Categories"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:360
+msgid "Only products in chosen categories"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:365
+msgid "Per Product"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:366
+msgid "Enable individually on each product edit page"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:371
+msgid "Categories"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:388
+msgid "Customer Profiles"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:389
+msgid "Signed-in customers can keep several named sets of measurements (for themselves, family members and so on), pick one in the panel, and see or delete them under My account > My measurements."
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:394
+msgid "Enable customer profiles"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:400
+msgid "Maximum Profiles per Customer"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:404
+msgid "The free version keeps one set per customer. Measurements Pro keeps up to 20 (for themselves, family and so on)."
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:404
+#: includes/class-frebix-look.php:263
+#: includes/class-frebix-look.php:307
+msgid "See Pro"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:409
+msgid "Your data"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:410
+msgid "Customers can ask for a copy of their measurements or have them erased with Tools > Export Personal Data and Erase Personal Data."
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:414
+msgid "Delete settings and saved customer measurements when the plugin is deleted"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:416
+msgid "Off: everything is kept, so reinstalling picks up where you left off. Measurements on orders are always kept."
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:448
+msgid "Measurement fields"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:452
+msgid "Drag to reorder. These fields appear in the panel on every product where measurements are enabled. Renaming a field keeps the values customers already saved for it. Min and max are in the store unit."
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:455
+msgid "Add a ready set"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:457
+msgid "Add a ready set…"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:465
+msgid "Add field"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:471
+msgid "No fields yet. Add your first measurement field."
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:539
+msgid "Save fields"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:569
+msgid "Previous"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:570
+msgid "Next"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:584
+msgid "Customer measurements"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:590
+msgid "Search customers"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:591
+msgid "Name or email"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:592
+msgid "Search"
+msgstr ""
+
+#. translators: %s: number of customers.
+#: includes/class-frebix-admin-interface.php:596
+#, php-format
+msgid "%s customer"
+msgid_plural "%s customers"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-frebix-admin-interface.php:598
+msgid "Export CSV"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:601
+msgid "No customers match that search."
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:601
+msgid "No customer measurements saved yet."
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:607
+#: includes/class-frebix-customer-data.php:169
+msgid "Customer"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:609
+#: includes/class-frebix-customer-data.php:169
+msgid "Updated"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:636
+msgid "Customer pages"
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:646
+msgid "This page has expired. Reload it and try again."
+msgstr ""
+
+#: includes/class-frebix-admin-interface.php:649
+msgid "You do not have permission to change these settings."
+msgstr ""
+
+#. translators: %s: list of measurement names.
+#: includes/class-frebix-cart-integration.php:141
+#, php-format
+msgid "Please enter numbers for: %s"
+msgstr ""
+
+#. translators: 1: measurement name, 2: lowest value, 3: highest value, 4: unit.
+#: includes/class-frebix-cart-integration.php:153
+#, php-format
+msgid "%1$s (%2$s to %3$s %4$s)"
+msgstr ""
+
+#. translators: 1: measurement name, 2: lowest value, 3: unit.
+#: includes/class-frebix-cart-integration.php:156
+#, php-format
+msgid "%1$s (at least %2$s %3$s)"
+msgstr ""
+
+#. translators: 1: measurement name, 2: highest value, 3: unit.
+#: includes/class-frebix-cart-integration.php:159
+#, php-format
+msgid "%1$s (at most %2$s %3$s)"
+msgstr ""
+
+#. translators: %s: list of measurements with their allowed range.
+#: includes/class-frebix-cart-integration.php:163
+#, php-format
+msgid "Please check these measurements: %s"
+msgstr ""
+
+#: includes/class-frebix-cart-integration.php:263
+msgid "Please provide your measurements before adding this product to cart."
+msgstr ""
+
+#. translators: %s: list of measurement names.
+#: includes/class-frebix-cart-integration.php:281
+#, php-format
+msgid "Please add these measurements before adding this product to cart: %s"
+msgstr ""
+
+#: includes/class-frebix-cart-integration.php:350
+#: includes/class-frebix-customer-data.php:169
+#: includes/class-frebix-privacy.php:118
+#: includes/class-frebix-privacy.php:143
+msgid "Profile"
+msgstr ""
+
+#: includes/class-frebix-cart-integration.php:357
+#: includes/class-frebix-measurements.php:613
+#: includes/class-frebix-order-handler.php:94
+msgid "Fit"
+msgstr ""
+
+#: includes/class-frebix-cart-integration.php:358
+#: includes/class-frebix-order-handler.php:94
+msgid "Made to measure (size not used)"
+msgstr ""
+
+#: includes/class-frebix-cart-integration.php:358
+#: includes/class-frebix-measurements.php:621
+#: includes/class-frebix-order-handler.php:94
+msgid "Made to measure"
+msgstr ""
+
+#: includes/class-frebix-cart-integration.php:373
+#: includes/class-frebix-order-handler.php:98
+msgid "Fit preference"
+msgstr ""
+
+#: includes/class-frebix-cart-integration.php:379
+#: includes/class-frebix-order-handler.php:102
+msgid "Note for the tailor"
+msgstr ""
+
+#: includes/class-frebix-cart-integration.php:491
+#: includes/class-frebix-measurements.php:443
+msgid "Product not found. Please refresh the page."
+msgstr ""
+
+#: includes/class-frebix-cart-integration.php:504
+#: includes/class-frebix-measurements.php:442
+msgid "Please enter at least one measurement."
+msgstr ""
+
+#. translators: %d: the most sets of measurements a customer can keep.
+#: includes/class-frebix-cart-integration.php:527
+#, php-format
+msgid "Your account already holds %d sets of measurements, so this one was used for this item only."
+msgstr ""
+
+#: includes/class-frebix-cart-integration.php:577
+#: includes/class-frebix-measurements.php:445
+msgid "Measurements saved"
+msgstr ""
+
+#: includes/class-frebix-customer-data.php:141
+msgid "You do not have permission to export measurements."
+msgstr ""
+
+#: includes/class-frebix-customer-data.php:169
+msgid "Email"
+msgstr ""
+
+#: includes/class-frebix-customer-data.php:169
+msgid "Unit"
+msgstr ""
+
+#: includes/class-frebix-display-settings.php:32
+msgid "Measurements on this product"
+msgstr ""
+
+#: includes/class-frebix-display-settings.php:34
+msgid "Use the store setting"
+msgstr ""
+
+#: includes/class-frebix-display-settings.php:35
+msgid "Enable measurements"
+msgstr ""
+
+#: includes/class-frebix-display-settings.php:36
+msgid "Disable measurements"
+msgstr ""
+
+#: includes/class-frebix-display-settings.php:39
+msgid "Overrides the store-wide and category settings for this product. With \"Per product\" chosen in the settings, only products set to Enable show measurements."
+msgstr ""
+
+#: includes/class-frebix-display-settings.php:43
+msgid "Measurements required to buy"
+msgstr ""
+
+#: includes/class-frebix-display-settings.php:46
+msgid "Customers must enter their measurements before adding this product to the cart."
+msgstr ""
+
+#: includes/class-frebix-look.php:82
+#: includes/class-frebix-look.php:93
+msgid "We check every set before cutting. If a number looks unusual, we message you first."
+msgstr ""
+
+#: includes/class-frebix-look.php:129
+msgid "Snug"
+msgstr ""
+
+#: includes/class-frebix-look.php:130
+msgid "As shown"
+msgstr ""
+
+#: includes/class-frebix-look.php:131
+msgid "Relaxed"
+msgstr ""
+
+#: includes/class-frebix-look.php:143
+msgid "No picture"
+msgstr ""
+
+#: includes/class-frebix-look.php:144
+#: includes/class-frebix-look.php:224
+msgid "Neck"
+msgstr ""
+
+#: includes/class-frebix-look.php:145
+msgid "Shoulder width"
+msgstr ""
+
+#: includes/class-frebix-look.php:146
+msgid "Bust / chest"
+msgstr ""
+
+#: includes/class-frebix-look.php:147
+#: includes/class-frebix-look.php:216
+msgid "Under-bust"
+msgstr ""
+
+#: includes/class-frebix-look.php:148
+#: includes/class-frebix-look.php:217
+#: includes/class-frebix-measurements.php:159
+msgid "Waist"
+msgstr ""
+
+#: includes/class-frebix-look.php:149
+#: includes/class-frebix-look.php:218
+#: includes/class-frebix-measurements.php:160
+msgid "Hips"
+msgstr ""
+
+#: includes/class-frebix-look.php:150
+#: includes/class-frebix-look.php:220
+msgid "Arm length"
+msgstr ""
+
+#: includes/class-frebix-look.php:151
+msgid "Length (shoulder to hem)"
+msgstr ""
+
+#: includes/class-frebix-look.php:152
+#: includes/class-frebix-look.php:221
+msgid "Height"
+msgstr ""
+
+#: includes/class-frebix-look.php:215
+#: includes/class-frebix-measurements.php:158
+msgid "Bust"
+msgstr ""
+
+#: includes/class-frebix-look.php:215
+msgid "Around the fullest part of your bust, tape level across your back."
+msgstr ""
+
+#: includes/class-frebix-look.php:215
+#: includes/class-frebix-look.php:216
+#: includes/class-frebix-look.php:217
+#: includes/class-frebix-look.php:219
+#: includes/class-frebix-look.php:220
+#: includes/class-frebix-look.php:223
+#: includes/class-frebix-look.php:224
+#: includes/class-frebix-measurements.php:161
+msgid "Upper body"
+msgstr ""
+
+#: includes/class-frebix-look.php:216
+msgid "Straight under your bust, snug but not tight."
+msgstr ""
+
+#: includes/class-frebix-look.php:217
+msgid "Around your natural waist, the narrowest part above your navel."
+msgstr ""
+
+#: includes/class-frebix-look.php:218
+msgid "Around the fullest part of your hips, feet together."
+msgstr ""
+
+#: includes/class-frebix-look.php:218
+#: includes/class-frebix-measurements.php:162
+msgid "Lower body"
+msgstr ""
+
+#: includes/class-frebix-look.php:219
+msgid "Shoulder"
+msgstr ""
+
+#: includes/class-frebix-look.php:219
+msgid "Across your back, from one shoulder point to the other."
+msgstr ""
+
+#: includes/class-frebix-look.php:220
+msgid "From the shoulder point down to your wrist, arm relaxed."
+msgstr ""
+
+#: includes/class-frebix-look.php:221
+msgid "Standing straight and barefoot, head to floor."
+msgstr ""
+
+#: includes/class-frebix-look.php:221
+#: includes/class-frebix-look.php:222
+msgid "Length"
+msgstr ""
+
+#: includes/class-frebix-look.php:222
+msgid "Dress length"
+msgstr ""
+
+#: includes/class-frebix-look.php:222
+msgid "From the top of your shoulder to where you want the hem."
+msgstr ""
+
+#: includes/class-frebix-look.php:223
+msgid "Chest"
+msgstr ""
+
+#: includes/class-frebix-look.php:223
+msgid "Around the fullest part of your chest, under the arms."
+msgstr ""
+
+#: includes/class-frebix-look.php:224
+msgid "Around the base of your neck, one finger under the tape."
+msgstr ""
+
+#: includes/class-frebix-look.php:226
+msgid "Fitted dress"
+msgstr ""
+
+#: includes/class-frebix-look.php:227
+msgid "Two-piece"
+msgstr ""
+
+#: includes/class-frebix-look.php:228
+msgid "Shirt or top"
+msgstr ""
+
+#: includes/class-frebix-look.php:229
+msgid "Bust, waist, hips"
+msgstr ""
+
+#: includes/class-frebix-look.php:238
+msgid "Dress form"
+msgstr ""
+
+#: includes/class-frebix-look.php:238
+msgid "A dress form with the tape drawn where each measurement goes. All fields on one screen."
+msgstr ""
+
+#: includes/class-frebix-look.php:242
+msgid "One at a time"
+msgstr ""
+
+#: includes/class-frebix-look.php:242
+msgid "A guided fitting: one measurement per screen with a large figure and number."
+msgstr ""
+
+#: includes/class-frebix-look.php:243
+msgid "Tape"
+msgstr ""
+
+#: includes/class-frebix-look.php:243
+msgid "Each measurement is a tape strip customers slide or type into."
+msgstr ""
+
+#: includes/class-frebix-look.php:249
+msgid "Drawer style"
+msgstr ""
+
+#: includes/class-frebix-look.php:250
+msgid "How the measuring drawer looks on the product page. All three save the same measurements."
+msgstr ""
+
+#: includes/class-frebix-look.php:262
+msgid "Two more drawer styles, One at a time and Tape, come with Measurements Pro."
+msgstr ""
+
+#: includes/class-frebix-look.php:267
+msgid "Tape colour"
+msgstr ""
+
+#: includes/class-frebix-look.php:269
+msgid "The tape lines on the dress form and the tape strips."
+msgstr ""
+
+#: includes/class-frebix-look.php:274
+msgid "On the product page"
+msgstr ""
+
+#: includes/class-frebix-look.php:278
+msgid "Offer \"Standard size\" or \"Made to measure\""
+msgstr ""
+
+#: includes/class-frebix-look.php:280
+msgid "A choice next to the sizes instead of a separate button. After saving, the customer sees their measurements under it with an Edit link. Off: the button above is shown."
+msgstr ""
+
+#: includes/class-frebix-look.php:283
+msgid "When made to measure, the size is"
+msgstr ""
+
+#: includes/class-frebix-look.php:285
+msgid "Still asked, as the closest standard size"
+msgstr ""
+
+#: includes/class-frebix-look.php:286
+msgid "Not asked (the first size is picked behind the scenes)"
+msgstr ""
+
+#: includes/class-frebix-look.php:288
+msgid "\"Not asked\" only hides a size option (one whose name contains \"size\"); other options such as colour are still asked. Orders show \"Made to measure\" so the size picked behind the scenes is not mistaken for the customer's."
+msgstr ""
+
+#: includes/class-frebix-look.php:295
+msgid "Ask how they like it to fit (Snug, As shown, Relaxed)"
+msgstr ""
+
+#: includes/class-frebix-look.php:301
+msgid "Let them add a note for the tailor"
+msgstr ""
+
+#: includes/class-frebix-look.php:306
+msgid "Pro also asks how they like it to fit and lets them leave a note for the tailor."
+msgstr ""
+
+#: includes/class-frebix-look.php:311
+msgid "Reassurance line in the drawer"
+msgstr ""
+
+#: includes/class-frebix-look.php:313
+msgid "Leave empty to hide it."
+msgstr ""
+
+#: includes/class-frebix-measurements.php:126
+#: includes/class-frebix-measurements.php:441
+#: templates/offcanvas.php:75
+msgid "in"
+msgstr ""
+
+#: includes/class-frebix-measurements.php:126
+#: includes/class-frebix-measurements.php:440
+#: templates/offcanvas.php:76
+msgid "cm"
+msgstr ""
+
+#: includes/class-frebix-measurements.php:155
+msgid "Add measurements"
+msgstr ""
+
+#: includes/class-frebix-measurements.php:157
+msgid "Save measurements"
+msgstr ""
+
+#: includes/class-frebix-measurements.php:164
+msgid "Enter bust measurement"
+msgstr ""
+
+#: includes/class-frebix-measurements.php:165
+msgid "Enter waist measurement"
+msgstr ""
+
+#: includes/class-frebix-measurements.php:166
+msgid "Enter hips measurement"
+msgstr ""
+
+#: includes/class-frebix-measurements.php:167
+msgid "Measure around the fullest part of your bust"
+msgstr ""
+
+#: includes/class-frebix-measurements.php:168
+msgid "Measure around your natural waistline"
+msgstr ""
+
+#: includes/class-frebix-measurements.php:169
+msgid "Measure around the fullest part of your hips"
+msgstr ""
+
+#: includes/class-frebix-measurements.php:446
+msgid "Update measurements"
+msgstr ""
+
+#: includes/class-frebix-measurements.php:448
+msgid "Could not save. Check your connection and try again."
+msgstr ""
+
+#. translators: %s: name of the next measurement.
+#: includes/class-frebix-measurements.php:450
+#, php-format
+msgid "Next: %s"
+msgstr ""
+
+#: includes/class-frebix-measurements.php:451
+msgid "Review and save"
+msgstr ""
+
+#. translators: %d: how many more measurements.
+#: includes/class-frebix-measurements.php:453
+#, php-format
+msgid "%d more"
+msgstr ""
+
+#: includes/class-frebix-measurements.php:454
+msgid "in inches"
+msgstr ""
+
+#: includes/class-frebix-measurements.php:455
+msgid "in cm"
+msgstr ""
+
+#. translators: %s: the value in the other unit, e.g. 73.7 cm.
+#: includes/class-frebix-measurements.php:457
+#, php-format
+msgid "That is %s"
+msgstr ""
+
+#. translators: 1: value typed with its unit, 2: the other unit, 3: the suggested value with its unit.
+#: includes/class-frebix-measurements.php:459
+#, php-format
+msgid "%1$s looks like %2$s. Did you mean %3$s?"
+msgstr ""
+
+#. translators: %s: the suggested value with its unit.
+#: includes/class-frebix-measurements.php:461
+#, php-format
+msgid "Use %s"
+msgstr ""
+
+#: includes/class-frebix-measurements.php:462
+msgid "Closest standard size (helps our tailor)"
+msgstr ""
+
+#: includes/class-frebix-measurements.php:463
+msgid "Please add your measurements first."
+msgstr ""
+
+#. translators: %s: list of measurement names.
+#: includes/class-frebix-measurements.php:465
+#, php-format
+msgid "Please fill in: %s"
+msgstr ""
+
+#. translators: %s: measurement name.
+#: includes/class-frebix-measurements.php:467
+#, php-format
+msgid "Slide to set %s"
+msgstr ""
+
+#: includes/class-frebix-measurements.php:597
+msgid "Edit"
+msgstr ""
+
+#: includes/class-frebix-measurements.php:616
+msgid "Standard size"
+msgstr ""
+
+#: includes/class-frebix-measurements.php:617
+msgid "Choose your usual size"
+msgstr ""
+
+#: includes/class-frebix-measurements.php:622
+msgid "Cut to your numbers"
+msgstr ""
+
+#: includes/class-frebix-order-handler.php:121
+#: includes/class-frebix-order-handler.php:136
+#: includes/class-frebix-order-handler.php:171
+msgid "Profile:"
+msgstr ""
+
+#: includes/class-frebix-order-handler.php:123
+#: includes/class-frebix-order-handler.php:141
+msgid "Measurements:"
+msgstr ""
+
+#: includes/class-frebix-order-handler.php:198
+msgid "Customer Measurements"
+msgstr ""
+
+#: includes/class-frebix-order-handler.php:224
+msgid "No measurements for this order."
+msgstr ""
+
+#. translators: %s: order number.
+#: includes/class-frebix-order-handler.php:230
+#, php-format
+msgid "Measurements for order #%s"
+msgstr ""
+
+#: includes/class-frebix-order-handler.php:252
+msgid "Print"
+msgstr ""
+
+#: includes/class-frebix-order-handler.php:283
+msgid "Has measurements"
+msgstr ""
+
+#: includes/class-frebix-order-handler.php:288
+msgid "No measurements"
+msgstr ""
+
+#: includes/class-frebix-privacy.php:44
+#: includes/class-frebix-privacy.php:52
+msgid "Body measurements"
+msgstr ""
+
+#: includes/class-frebix-privacy.php:106
+msgid "Last updated"
+msgstr ""
+
+#: includes/class-frebix-privacy.php:110
+msgid "Saved measurements"
+msgstr ""
+
+#: includes/class-frebix-privacy.php:123
+msgid "Measurement profiles"
+msgstr ""
+
+#: includes/class-frebix-privacy.php:140
+msgid "Order"
+msgstr ""
+
+#: includes/class-frebix-privacy.php:141
+msgid "Product"
+msgstr ""
+
+#: includes/class-frebix-privacy.php:151
+msgid "Measurements on orders"
+msgstr ""
+
+#. translators: %d: number of order lines.
+#: includes/class-frebix-privacy.php:211
+#, php-format
+msgid "Measurements on %d order line were kept, because WooCommerce is set to keep personal data in orders."
+msgid_plural "Measurements on %d order lines were kept, because WooCommerce is set to keep personal data in orders."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-frebix-privacy.php:229
+msgid "Suggested text for stores that take body measurements with Frebix Measurements. Change it to match how your store uses them."
+msgstr ""
+
+#: includes/class-frebix-privacy.php:230
+msgid "Suggested text:"
+msgstr ""
+
+#: includes/class-frebix-privacy.php:231
+msgid "When you order made-to-measure items, we ask for your body measurements (for example bust, waist and hips). We use them only to make and fit your order."
+msgstr ""
+
+#: includes/class-frebix-privacy.php:232
+msgid "Measurements are stored with your order. If you have an account and choose to save them, they are also kept in your account so you do not have to enter them again, and you can see them under My account. While you shop, they are kept in your shopping session until you check out."
+msgstr ""
+
+#: includes/class-frebix-privacy.php:233
+msgid "We keep measurements on orders for as long as we keep the order. You can ask us for a copy of your measurements or to delete them at any time."
+msgstr ""
+
+#. translators: %s: product name.
+#: templates/offcanvas.php:61
+#, php-format
+msgid "For %s"
+msgstr ""
+
+#: templates/offcanvas.php:66
+msgid "Close"
+msgstr ""
+
+#: templates/offcanvas.php:89
+msgid "Measurements for"
+msgstr ""
+
+#: templates/offcanvas.php:94
+msgid "Someone new"
+msgstr ""
+
+#: templates/offcanvas.php:101
+msgid "Name for these measurements"
+msgstr ""
+
+#: templates/offcanvas.php:102
+msgid "For example: Me, My son"
+msgstr ""
+
+#. translators: %d: how many sets of measurements a customer can keep.
+#: templates/offcanvas.php:107
+#, php-format
+msgid "Keep up to %d sets of measurements in your account."
+msgstr ""
+
+#: templates/offcanvas.php:115
+msgid "Save to my account"
+msgstr ""
+
+#: templates/offcanvas.php:127
+msgid "Grab a soft tape. Keep it level and snug, not tight."
+msgstr ""
+
+#: templates/offcanvas.php:193
+msgid "How do you like it to fit?"
+msgstr ""
+
+#: templates/offcanvas.php:204
+msgid "Anything our tailor should know?"
+msgstr ""
+
+#: templates/offcanvas.php:205
+msgid "For example: I will wear 4-inch heels"
+msgstr ""
+
+#: templates/offcanvas.php:217
+msgid "Back"
+msgstr ""

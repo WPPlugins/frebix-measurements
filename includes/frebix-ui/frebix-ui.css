@@ -1,0 +1,297 @@
+/* Frebix UI — shared admin look for every Frebix plugin (minimal, neutral). Source: ~/Frebix/lib/frebix-ui/ */
+
+.fxui-screen #wpcontent { padding-left: 0; }
+.fxui-screen #wpbody-content { padding-bottom: 0; }
+.fxui-screen #wpfooter { display: none; }
+.fxui-notices[hidden] { display: none !important; }
+.fxui-screen .update-nag, .fxui-screen #wpbody-content > .notice, .fxui-screen #wpbody-content > .error, .fxui-screen #wpbody-content > .updated { display: none !important; }
+
+.fxui-screen {
+	--fx-bg: #f6f6f7;
+	--fx-card: #ffffff;
+	--fx-line: #e7e7ea;
+	--fx-line-2: #d4d4d8;
+	--fx-ink: #18181b;
+	--fx-ink-2: #52525b;
+	--fx-ink-3: #71717a;
+	--fx-soft: #f1f1f3;
+	--fx-ok: #15803d; --fx-ok-soft: #ecfdf3;
+	--fx-warn: #b45309; --fx-warn-soft: #fff7ed;
+	--fx-bad: #b91c1c; --fx-bad-soft: #fef2f2;
+	--fx-radius: 14px;
+	--fx-font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	background: var(--fx-bg);
+}
+.fxui-screen #wpbody { font-family: var(--fx-font); }
+
+/* Header ---------------------------------------------------------------------- */
+.fxui-head { background: var(--fx-card); border-bottom: 1px solid var(--fx-line); padding: 22px clamp(16px, 3vw, 40px) 0; display: flex; flex-direction: column; gap: 18px; font-family: var(--fx-font); color: var(--fx-ink); }
+.fxui-head__top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.fxui-head__name { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 260px; }
+.fxui-head__name h1 { margin: 0; padding: 0; font-size: 22px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.15; color: var(--fx-ink); }
+.fxui-head__name p { margin: 0; font-size: 13px; color: var(--fx-ink-2); }
+.fxui-head__links { display: flex; align-items: center; gap: 18px; font-size: 14px; margin-left: auto; }
+.fxui-head__links a { color: var(--fx-ink); text-decoration: none; }
+.fxui-head__links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.fxui-head__links a:focus-visible, .fxui-tab:focus-visible, .fxui-plugin:focus-visible { outline: 2px solid var(--fx-ink); outline-offset: 2px; box-shadow: none; border-radius: 6px; }
+.fxui-chip { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--fx-soft); color: var(--fx-ink-2); white-space: nowrap; }
+
+.fxui-head__bar { display: flex; align-items: flex-end; gap: 16px; }
+.fxui-tabs { display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1 1 auto; }
+.fxui-tabs::-webkit-scrollbar { display: none; }
+.fxui-tabs.is-more-end { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); }
+.fxui-tabs.is-more-start { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 48px), transparent); }
+.fxui-tabs.is-more-start.is-more-end { -webkit-mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent); }
+.fxui-tab { flex: none; padding: 0 0 12px; font-size: 14px; color: var(--fx-ink-2); text-decoration: none; white-space: nowrap; box-shadow: inset 0 -2px 0 transparent; transition: color .15s, box-shadow .15s; }
+.fxui-tab:hover { color: var(--fx-ink); }
+.fxui-tab.is-active { color: var(--fx-ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--fx-ink); }
+.fxui-by { flex: none; margin-left: auto; padding-bottom: 12px; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--fx-ink-3); }
+.fxui-by b { font-weight: 600; color: var(--fx-ink-2); }
+.fxui-f { display: block; color: var(--fx-ink-2); }
+
+/* Marks ------------------------------------------------------------------------ */
+.fxui-markbox { flex: none; display: inline-flex; align-items: center; justify-content: center; }
+.fxui-markbox svg { width: 100%; height: 100%; display: block; }
+.fxui-markbox--brand { width: 44px; height: 44px; border-radius: 12px; background: #0d1ef0; }
+
+/* Motion: plays once when the mark appears, again on hover. Off for "reduce motion". */
+.fxui-mark .fx-grow, .fxui-mark .fx-pop, .fxui-mark .fx-twinkle, .fxui-mark .fx-press { transform-box: fill-box; }
+.fxui-mark .fx-grow { transform-origin: 50% 100%; }
+.fxui-mark .fx-pop, .fxui-mark .fx-twinkle, .fxui-mark .fx-press { transform-origin: 50% 50%; }
+.fxui-mark .fx-extend { transform-box: view-box; transform-origin: 26px 42px; }
+.fxui-mark .fx-swing { transform-box: view-box; transform-origin: 42px 20px; }
+.fxui-mark .fx-peel { transform-box: view-box; transform-origin: 44px 20px; }
+.fxui-mark.is-playing .fx-grow { animation: fxo-grow .9s cubic-bezier(.2,.8,.2,1) both; }
+.fxui-mark.is-playing .fx-pop { animation: fxo-pop .7s cubic-bezier(.2,.8,.2,1) both; }
+.fxui-mark.is-playing .fx-twinkle { animation: fxo-twinkle .9s cubic-bezier(.2,.8,.2,1) both; }
+.fxui-mark.is-playing .fx-slide { animation: fxo-slide .8s cubic-bezier(.2,.8,.2,1) both; }
+.fxui-mark.is-playing .fx-extend { animation: fxo-extend 1s cubic-bezier(.2,.8,.2,1) both; }
+.fxui-mark.is-playing .fx-wave { animation: fxo-wave 1.2s ease-in-out both; }
+.fxui-mark.is-playing .fx-scan { animation: fxo-scan 1.4s ease-in-out both; }
+.fxui-mark.is-playing .fx-swing { animation: fxo-swing 1.4s ease-in-out both; }
+.fxui-mark.is-playing .fx-press { animation: fxo-press .6s ease-in-out both; }
+.fxui-mark.is-playing .fx-link-l { animation: fxo-link-l .8s cubic-bezier(.2,.8,.2,1) both; }
+.fxui-mark.is-playing .fx-link-r { animation: fxo-link-r .8s cubic-bezier(.2,.8,.2,1) both; }
+.fxui-mark.is-playing .fx-rise { animation: fxo-rise 1s cubic-bezier(.2,.8,.2,1) both; }
+.fxui-mark.is-playing .fx-rays { animation: fxo-rays 1.2s ease-in-out both; }
+.fxui-mark.is-playing .fx-peel { animation: fxo-peel 1.2s cubic-bezier(.2,.8,.2,1) both; }
+.fxui-mark.is-playing .fx-dash { animation: fxo-dash 1.2s linear both; }
+@keyframes fxo-grow { from { transform: scaleY(.2); } to { transform: scaleY(1); } }
+@keyframes fxo-pop { from { transform: scale(.55); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes fxo-twinkle { from { transform: scale(.3) rotate(-45deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+@keyframes fxo-slide { from { transform: translateX(8px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes fxo-extend { from { transform: scaleX(.08); } to { transform: scaleX(1); } }
+@keyframes fxo-wave { 0% { opacity: .2; } 50% { opacity: 1; } 75% { opacity: .5; } 100% { opacity: 1; } }
+@keyframes fxo-scan { 0% { transform: translateY(0); } 50% { transform: translateY(15px); } 100% { transform: translateY(0); } }
+@keyframes fxo-swing { 0%, 100% { transform: rotate(0); } 18% { transform: rotate(-12deg); } 40% { transform: rotate(7deg); } 60% { transform: rotate(-3deg); } 80% { transform: rotate(1deg); } }
+@keyframes fxo-press { 0%, 100% { transform: scale(1); } 40% { transform: scale(.86); } }
+@keyframes fxo-link-l { from { transform: translate(-4px, 4px); } to { transform: translate(0, 0); } }
+@keyframes fxo-link-r { from { transform: translate(4px, -4px); } to { transform: translate(0, 0); } }
+@keyframes fxo-rise { from { transform: translateY(12px); } to { transform: translateY(0); } }
+@keyframes fxo-rays { 0%, 30% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes fxo-peel { 0%, 100% { transform: rotate(0) scale(1); } 45% { transform: rotate(-14deg) scale(1.22); } }
+@keyframes fxo-dash { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -26; } }
+@media (prefers-reduced-motion: reduce) { .fxui-mark * { animation: none !important; } }
+
+/* Overview (Frebix menu) --------------------------------------------------------- */
+.fxui { font-family: var(--fx-font); color: var(--fx-ink); }
+.fxui-body { padding: 28px clamp(16px, 3vw, 40px) 60px; max-width: 1080px; }
+.fxui-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.fxui-plugin { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: var(--fx-card); border: 1px solid var(--fx-line); border-radius: var(--fx-radius); text-decoration: none; color: var(--fx-ink); transition: border-color .15s, box-shadow .15s; }
+.fxui-plugin:hover { border-color: var(--fx-line-2); box-shadow: 0 4px 14px rgba(24, 24, 27, .06); color: var(--fx-ink); }
+.fxui-plugin__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.fxui-plugin__text b { font-size: 15px; font-weight: 600; }
+.fxui-plugin__text span { font-size: 13px; color: var(--fx-ink-2); }
+
+@media (max-width: 782px) {
+	.fxui-head__links { margin-left: 0; width: 100%; }
+	.fxui-by { display: none; }
+}
+
+/* WordPress's own buttons on Frebix screens: neutral, not WordPress blue ------------- */
+.fxui-screen #wpbody .button,
+.fxui-screen #wpbody .button-secondary { border-color: var(--fx-line-2); color: var(--fx-ink); background: var(--fx-card); border-radius: 9px; box-shadow: none; }
+.fxui-screen #wpbody .button:hover,
+.fxui-screen #wpbody .button-secondary:hover { border-color: var(--fx-ink-3); color: var(--fx-ink); background: var(--fx-soft); }
+.fxui-screen #wpbody .button-primary { background: var(--fx-ink); border-color: var(--fx-ink); color: #fff; border-radius: 9px; box-shadow: none; text-shadow: none; }
+.fxui-screen #wpbody .button-primary:hover,
+.fxui-screen #wpbody .button-primary:focus { background: #3f3f46; border-color: #3f3f46; color: #fff; }
+.fxui-screen #wpbody .button:focus-visible { outline: 2px solid var(--fx-ink); outline-offset: 2px; box-shadow: none; }
+.fxui-screen #wpbody input[type="text"]:focus, .fxui-screen #wpbody input[type="number"]:focus, .fxui-screen #wpbody input[type="url"]:focus,
+.fxui-screen #wpbody input[type="email"]:focus, .fxui-screen #wpbody textarea:focus, .fxui-screen #wpbody select:focus { border-color: var(--fx-ink); box-shadow: 0 0 0 1px var(--fx-ink); }
+
+/* Components (1.1) --------------------------------------------------------------------------------------
+   Section head · card · settings rows · switch · fields · rules table · chips · save bar · dialog · toast.
+   Plugins build screens from these; their own CSS only adds what is truly theirs. */
+.fxui-stack { display: flex; flex-direction: column; gap: 18px; }
+.fxui-sh { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.fxui-sh > div { flex: 1 1 320px; min-width: 0; }
+.fxui-sh h2 { margin: 0; padding: 0; font-size: 19px; font-weight: 650; letter-spacing: -0.01em; color: var(--fx-ink); text-wrap: balance; }
+.fxui-sh p { margin: 4px 0 0; font-size: 13.5px; color: var(--fx-ink-2); max-width: 70ch; }
+
+.fxui-card { background: var(--fx-card); border: 1px solid var(--fx-line); border-radius: var(--fx-radius); overflow: hidden; }
+.fxui-card__head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 16px 22px; border-bottom: 1px solid var(--fx-line); }
+.fxui-card__head b { font-size: 15px; font-weight: 600; }
+.fxui-card__head span { font-size: 13px; color: var(--fx-ink-3); }
+
+.fxui-row { display: flex; align-items: center; gap: 12px 24px; padding: 16px 22px; border-top: 1px solid var(--fx-line); flex-wrap: wrap; }
+.fxui-row:first-child, .fxui-card__head + .fxui-row { border-top: 0; }
+.fxui-row--top { align-items: flex-start; }
+.fxui-row__text { flex: 1 1 280px; min-width: 0; }
+.fxui-row__text b, .fxui-row__text label { display: block; font-weight: 550; font-size: 14px; color: var(--fx-ink); }
+.fxui-row__text span { display: block; margin-top: 2px; font-size: 13px; color: var(--fx-ink-3); }
+.fxui-row__ctl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.fxui-row.is-locked .fxui-row__text b, .fxui-row.is-locked .fxui-row__text label { color: var(--fx-ink-2); }
+
+.fxui-switch { position: relative; display: inline-flex; flex: none; cursor: pointer; }
+.fxui-switch input { position: absolute; opacity: 0; inset: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+.fxui-switch span { width: 36px; height: 20px; border-radius: 999px; background: var(--fx-line-2); position: relative; transition: background .15s; }
+.fxui-switch span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .15s; box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+.fxui-switch input:checked + span { background: var(--fx-ink); }
+.fxui-switch input:checked + span::after { transform: translateX(16px); }
+.fxui-switch input:focus-visible + span { outline: 2px solid var(--fx-ink); outline-offset: 2px; }
+.fxui-switch input:disabled + span { opacity: .45; }
+.fxui-switch input:disabled { cursor: not-allowed; }
+
+.fxui-fields { display: flex; gap: 10px; flex-wrap: wrap; }
+.fxui-field { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; font-weight: 500; color: var(--fx-ink-2); min-width: 0; }
+.fxui-field--grow { flex: 1 1 240px; }
+.fxui-field small { font-weight: 400; color: var(--fx-ink-3); font-size: 12px; }
+.fxui-screen #wpbody .fxui-input { height: 36px; min-height: 36px; border: 1px solid var(--fx-line-2); border-radius: 9px; padding: 0 11px; font-size: 14px; background: var(--fx-card); color: var(--fx-ink); box-shadow: none; width: 100%; max-width: 100%; font-variant-numeric: tabular-nums; }
+.fxui-screen #wpbody textarea.fxui-input { height: auto; padding: 9px 11px; line-height: 1.45; }
+.fxui-screen #wpbody .fxui-input--num { width: 120px; }
+.fxui-screen #wpbody .fxui-input:disabled { background: var(--fx-soft); color: var(--fx-ink-3); }
+.fxui-screen #wpbody .fxui-input::placeholder { color: #a1a1aa; }
+
+.fxui-tablewrap { overflow-x: auto; position: relative; } /* relative: keeps screen-reader text inside the scroller, not widening the page */
+.fxui-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.fxui-table th { text-align: left; font-size: 12.5px; font-weight: 550; color: var(--fx-ink-3); background: #fafafa; padding: 11px 22px; border-bottom: 1px solid var(--fx-line); white-space: nowrap; }
+.fxui-table td { padding: 13px 22px; border-top: 1px solid var(--fx-line); vertical-align: middle; color: var(--fx-ink); }
+.fxui-table tbody tr:first-child td { border-top: 0; }
+.fxui-table td b { font-weight: 550; }
+.fxui-table td small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--fx-ink-3); }
+.fxui-table .fxui-muted { color: var(--fx-ink-3); }
+.fxui-table .fxui-end { text-align: right; white-space: nowrap; }
+.fxui-table tbody tr:hover td { background: #fcfcfc; }
+.fxui-foot { padding: 12px 22px; border-top: 1px solid var(--fx-line); font-size: 12.5px; color: var(--fx-ink-3); background: #fafafa; }
+
+.fxui-dot { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fx-ink-2); }
+.fxui-dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--fx-line-2); }
+.fxui-dot.is-ok::before { background: var(--fx-ok); }
+.fxui-dot.is-warn::before { background: var(--fx-warn); }
+.fxui-note { padding: 11px 14px; border-radius: 10px; background: var(--fx-soft); color: var(--fx-ink-2); font-size: 13px; }
+.fxui-linkbtn { background: none; border: 0; padding: 4px 2px; font: inherit; font-size: 13.5px; color: var(--fx-ink-2); cursor: pointer; text-decoration: none; }
+.fxui-linkbtn:hover { color: var(--fx-ink); text-decoration: underline; text-underline-offset: 3px; }
+.fxui-linkbtn:focus-visible { outline: 2px solid var(--fx-ink); outline-offset: 2px; border-radius: 4px; }
+.fxui-linkbtn--danger { color: var(--fx-bad); }
+.fxui-linkbtn--danger:hover { color: var(--fx-bad); }
+
+/* Save bar: sits fixed at the bottom of the screen, shown only once a form with data-fxui-form changed. */
+.fxui-savebar { position: fixed; z-index: 99; left: 160px; right: 0; bottom: 0; display: none; align-items: center; gap: 12px; padding: 12px clamp(16px, 3vw, 40px); background: var(--fx-card); border-top: 1px solid var(--fx-line); box-shadow: 0 -6px 18px rgba(24, 24, 27, .06); font-family: var(--fx-font); font-size: 14px; color: var(--fx-ink); }
+.fxui-savebar__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fx-warn); flex: none; }
+.fxui-savebar__end { margin-left: auto; display: flex; gap: 10px; }
+form.is-dirty .fxui-savebar { display: flex; animation: fxo-bar .2s cubic-bezier(.2,.8,.2,1); }
+form.is-dirty .fxui-body-pad { padding-bottom: 70px; }
+@keyframes fxo-bar { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.folded .fxui-savebar { left: 36px; }
+@media (max-width: 960px) { .auto-fold .fxui-savebar { left: 36px; } }
+@media (max-width: 782px) { .fxui-savebar, .auto-fold .fxui-savebar { left: 0; } }
+
+/* Dialog: a native <dialog class="fxui-dialog">. Open with data-fxui-open="<id>" (+ data-fxui-fill JSON). */
+.fxui-dialog { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 64px); border: 0; padding: 0; border-radius: 16px; background: var(--fx-card); color: var(--fx-ink); box-shadow: 0 24px 60px rgba(24, 24, 27, .22); font-family: var(--fx-font); }
+.fxui-dialog::backdrop { background: rgba(24, 24, 27, .38); }
+.fxui-dialog[open] { animation: fxo-pop-in .18s cubic-bezier(.2,.8,.2,1); }
+@keyframes fxo-pop-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+.fxui-dialog form { display: flex; flex-direction: column; max-height: inherit; }
+.fxui-dialog__head { display: flex; align-items: center; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--fx-line); }
+.fxui-dialog__head h2 { margin: 0; font-size: 17px; font-weight: 650; }
+.fxui-dialog__x { margin-left: auto; background: none; border: 0; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; color: var(--fx-ink-2); font-size: 20px; line-height: 1; }
+.fxui-dialog__x:hover { background: var(--fx-soft); color: var(--fx-ink); }
+.fxui-dialog__body { padding: 20px 22px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; }
+.fxui-dialog__foot { display: flex; align-items: center; gap: 10px; padding: 14px 22px; border-top: 1px solid var(--fx-line); background: #fafafa; }
+.fxui-dialog__foot .fxui-dialog__end { margin-left: auto; display: flex; gap: 10px; }
+.fxui-choices { display: flex; gap: 8px; flex-wrap: wrap; }
+.fxui-choice { position: relative; }
+.fxui-choice input, .fxui-screen #wpbody .fxui-choice input[type="radio"], .fxui-screen #wpbody .fxui-choice input[type="checkbox"] { position: absolute; opacity: 0 !important; inset: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; -webkit-appearance: none; appearance: none; border: 0; box-shadow: none; background: none; }
+.fxui-choice > span { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 13px; border: 1px solid var(--fx-line-2); border-radius: 999px; font-size: 13.5px; color: var(--fx-ink-2); background: var(--fx-card); }
+.fxui-choice input:checked + span { border-color: var(--fx-ink); color: var(--fx-ink); box-shadow: inset 0 0 0 1px var(--fx-ink); font-weight: 550; }
+.fxui-choice input:focus-visible + span { outline: 2px solid var(--fx-ink); outline-offset: 2px; }
+.fxui-choice input:disabled + span { opacity: .55; }
+.fxui-choice input:disabled { cursor: not-allowed; }
+
+/* Toast: Frebix_UI_V1::toast( 'Saved' ). Hides itself after a few seconds. */
+.fxui-toast { position: fixed; z-index: 100000; top: 46px; right: 24px; display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-radius: 12px; background: var(--fx-ink, #18181b); color: #fff; font-family: var(--fx-font); font-size: 14px; box-shadow: 0 10px 30px rgba(24, 24, 27, .25); animation: fxo-toast .25s cubic-bezier(.2,.8,.2,1); transition: opacity .3s, transform .3s; }
+.fxui-toast.is-bad { background: var(--fx-bad); }
+.fxui-toast.is-gone { opacity: 0; transform: translateY(-6px); pointer-events: none; }
+@keyframes fxo-toast { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .fxui-savebar, .fxui-dialog[open], .fxui-toast { animation: none !important; } }
+/* [hidden] always wins over the components' own display (used by data-fxui-when / data-fxui-if). */
+.fxui-screen [hidden], .fxui-dialog [hidden] { display: none !important; }
+
+.fxui-plugin__text .fxui-plugin__badge { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; margin-top: 6px; padding: 3px 9px 3px 4px; border-radius: 999px; background: var(--fx-soft); color: var(--fx-ink); font-style: normal; font-size: 12px; font-weight: 600; }
+.fxui-plugin__badge img { border-radius: 4px; display: block; }
+
+/* Overview (Frebix → Overview): a home for the site's plugins ------------------------------------------------- */
+.fxui-home__head { padding-bottom: 26px; }
+.fxui-home__hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; max-width: 1080px; }
+.fxui-home__sum { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fxui-home__kick { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--fx-ink-2); }
+.fxui-markbox--tiny { width: 20px; height: 20px; border-radius: 6px; }
+.fxui-home__sum h1 { margin: 2px 0 0; padding: 0; font-size: 28px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; color: var(--fx-ink); text-wrap: balance; }
+.fxui-home__sum p { margin: 0; font-size: 14px; color: var(--fx-ink-2); }
+.fxui-home__btn.button { flex: none; }
+.fxui-home__body { display: flex; flex-direction: column; gap: 14px; }
+
+.fxui-need { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: var(--fx-radius); background: var(--fx-warn-soft); border: 1px solid #fde7c7; }
+.fxui-need__i { flex: none; width: 26px; height: 26px; border-radius: 99px; background: #f59e0b; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+.fxui-need p { margin: 0; font-size: 14px; color: var(--fx-ink); flex: 1; min-width: 0; }
+.fxui-need p b { font-weight: 600; }
+.fxui-need .button { flex: none; }
+
+.fxui-home__sh { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.fxui-home__sh h2 { margin: 0; padding: 0; font-size: 15px; font-weight: 600; color: var(--fx-ink); }
+.fxui-home__sh h2 span { margin-left: 4px; font-weight: 500; color: var(--fx-ink-3); }
+.fxui-home__search { margin-left: auto; }
+.fxui-home__search input[type="search"] { height: 34px; width: 220px; max-width: 100%; border: 1px solid var(--fx-line); border-radius: 10px; background: var(--fx-card); padding: 0 12px; font-size: 13px; box-shadow: none; }
+.fxui-home__search input[type="search"]:focus { border-color: var(--fx-ink-3); box-shadow: 0 0 0 1px var(--fx-ink-3); outline: none; }
+.fxui-home__all { margin-left: auto; font-size: 13px; color: var(--fx-ink-2); text-decoration: none; }
+.fxui-home__all:hover { color: var(--fx-ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.fxui-home__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.fxui-home .fxui-plugin { border-radius: 16px; padding: 16px; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.fxui-home .fxui-plugin:hover { transform: translateY(-1px); }
+.fxui-home .fxui-plugin__text b { display: inline-flex; align-items: center; gap: 6px; }
+.fxui-home .fxui-plugin__line { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fxui-plugin__go { flex: none; font-size: 13px; font-weight: 500; color: var(--fx-ink-3); }
+.fxui-plugin:hover .fxui-plugin__go { color: var(--fx-ink); }
+.fxui-state { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 12px; font-weight: 500; color: var(--fx-ink-2) !important; }
+.fxui-state::before { content: ""; width: 7px; height: 7px; border-radius: 9px; background: #16a34a; flex: none; }
+.fxui-state--upd::before { background: #2563eb; }
+.fxui-state--need::before { background: #f59e0b; }
+.fxui-home__none { margin: 0; color: var(--fx-ink-2); }
+
+.fxui-home__more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.fxui-more { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px; border-radius: 16px; background: var(--fx-card); border: 1px dashed var(--fx-line-2); color: var(--fx-ink); text-decoration: none; transition: border-color .2s, transform .2s; }
+.fxui-more:hover { border-color: var(--fx-ink-3); color: var(--fx-ink); transform: translateY(-1px); }
+.fxui-more:focus-visible { outline: 2px solid var(--fx-ink); outline-offset: 2px; box-shadow: none; }
+.fxui-more b { margin-top: 4px; font-size: 14px; font-weight: 600; }
+.fxui-more > span:not(.fxui-markbox) { font-size: 13px; color: var(--fx-ink-2); flex: 1; }
+.fxui-more em { margin-top: 4px; font-style: normal; font-size: 12.5px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: var(--fx-soft); }
+
+.fxui-home__foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--fx-line); font-size: 13px; font-weight: 500; }
+.fxui-home__foot a { color: var(--fx-ink); text-decoration: none; }
+.fxui-home__foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.fxui-home__foot .fxui-by { padding: 0; }
+
+@media (max-width: 960px) { .fxui-home__more { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 782px) {
+	.fxui-home__grid { grid-template-columns: minmax(0, 1fr); }
+	.fxui-home .fxui-plugin__line { white-space: normal; }
+	.fxui-home__sum h1 { font-size: 23px; }
+	.fxui-home__sh { flex-wrap: wrap; }
+	.fxui-home__search { margin-left: 0; width: 100%; }
+	.fxui-home__search input[type="search"] { width: 100%; }
+	.fxui-need { flex-wrap: wrap; }
+}
+@media (max-width: 480px) { .fxui-home__more { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .fxui-home .fxui-plugin, .fxui-more { transition: none; } .fxui-home .fxui-plugin:hover, .fxui-more:hover { transform: none; } }

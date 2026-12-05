@@ -1,0 +1,770 @@
+/*
+ * Frebix Measurements: the product-page choice and the measuring drawer.
+ * Three drawer styles share one form: .fxm--dressform, .fxm--steps, .fxm--tape.
+ * Selectors start at .frebix-offcanvas.fxm (or .fxm-choice) so theme input styles such as
+ * ".woocommerce input[type=number]" cannot change padding and push text under the unit.
+ * Colours: --fxm-btn / --fxm-btn-ink (the button setting), --fxm-tape (tape colour setting).
+ */
+
+.fxm,
+.fxm-choice {
+    --fxm-ink: #1b1f22;
+    --fxm-muted: #5f6270;
+    --fxm-line: #dfe2e6;
+    --fxm-surface: #f1f3f5;
+    --fxm-r: 8px;
+    --fxm-ctl: 52px;
+    --fxm-btn: #1b1f22;
+    --fxm-btn-ink: #fff;
+    --fxm-tape: #fcc419;
+}
+
+.fxm *,
+.fxm *::before,
+.fxm *::after,
+.fxm-choice *,
+.fxm-choice *::before,
+.fxm-choice *::after {
+    box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------------- Product page choice */
+
+.fxm-choice {
+    margin: 0 0 16px;
+    font-size: 15px;
+    color: var(--fxm-ink);
+}
+
+/* When the theme prints it after the buttons (Add to cart, Buy now), keep it off them. */
+.single_add_to_cart_button ~ .fxm-choice,
+.frebix-buy-now ~ .fxm-choice,
+.button ~ .fxm-choice,
+.single_variation_wrap ~ .fxm-choice,
+.woocommerce-variation-add-to-cart ~ .fxm-choice,
+form.cart > .quantity ~ .fxm-choice {
+    flex-basis: 100%;
+    width: 100%;
+    margin-top: 16px;
+}
+
+.fxm-choice .fxm-choice-opts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.fxm-choice .fxm-choice-opts.is-single {
+    grid-template-columns: 1fr;
+}
+
+.fxm-choice button.fxm-opt {
+    display: block;
+    width: 100%;
+    margin: 0;
+    min-height: 0;
+    text-align: left;
+    padding: 13px 16px;
+    border: 1px solid var(--fxm-line);
+    border-radius: var(--fxm-r);
+    background: #fff;
+    color: var(--fxm-ink);
+    font: inherit;
+    line-height: 1.3;
+    text-transform: none;
+    letter-spacing: 0;
+    box-shadow: none;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .12s ease;
+}
+
+.fxm-choice button.fxm-opt b {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.fxm-choice button.fxm-opt span {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--fxm-muted);
+}
+
+.fxm-choice button.fxm-opt:hover {
+    border-color: var(--fxm-ink);
+}
+
+.fxm-choice button.fxm-opt:active {
+    transform: scale(.985);
+}
+
+.fxm-choice button.fxm-opt[aria-checked="true"] {
+    background: var(--fxm-btn);
+    border-color: var(--fxm-btn);
+    color: var(--fxm-btn-ink);
+}
+
+.fxm-choice button.fxm-opt[aria-checked="true"] span {
+    color: inherit;
+    opacity: .78;
+}
+
+.fxm-choice button.fxm-opt:focus-visible,
+.fxm-choice .fxm-edit:focus-visible {
+    outline: 3px solid var(--fxm-ink);
+    outline-offset: 2px;
+}
+
+.fxm-choice .fxm-summary {
+    margin: 10px 0 0;
+    padding: 12px 16px;
+    border-radius: var(--fxm-r);
+    background: var(--fxm-surface);
+    font-size: 14px;
+}
+
+.fxm-choice .fxm-summary[hidden] {
+    display: none;
+}
+
+.fxm-choice .fxm-summary-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.fxm-choice .fxm-edit {
+    border: 0;
+    background: none;
+    padding: 6px 0;
+    min-height: 0;
+    color: var(--fxm-ink);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.fxm-choice .fxm-summary-vals {
+    margin: 4px 0 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.fxm-choice--button .frebix-measurement-trigger {
+    width: 100%;
+    margin: 0;
+}
+
+.fxm-size-note {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    line-height: 1.35;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--fxm-muted, #5f6270);
+}
+
+.fxm-size-hidden {
+    display: none !important;
+}
+
+/* ---------------------------------------------------------------- Drawer frame */
+
+.frebix-offcanvas-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 19, 21, .5);
+    z-index: 999998;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .25s ease, visibility .25s ease;
+}
+
+.frebix-offcanvas-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.frebix-offcanvas.fxm {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: var(--fxm-w, 440px);
+    max-width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    color: var(--fxm-ink);
+    font-size: 15px;
+    line-height: 1.5;
+    z-index: 999999;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform .32s cubic-bezier(.32, .72, 0, 1), visibility 0s linear .32s;
+    box-shadow: -20px 0 50px rgba(0, 0, 0, .16);
+    overflow: hidden;
+}
+
+.frebix-offcanvas.fxm.active {
+    transform: none;
+    visibility: visible;
+    transition: transform .32s cubic-bezier(.32, .72, 0, 1), visibility 0s;
+}
+
+.fxm .fxm-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 22px 24px 12px;
+}
+
+.fxm .fxm-head h2 {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    font-weight: 700;
+    color: inherit;
+}
+
+.fxm .fxm-sub {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--fxm-muted);
+}
+
+.fxm .frebix-close {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin: -8px -10px 0 0;
+    padding: 0;
+    min-height: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.fxm .frebix-close:hover {
+    background: var(--fxm-surface);
+}
+
+.fxm .frebix-close svg {
+    display: block;
+}
+
+/* Unit switch */
+.fxm .fxm-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 24px 12px;
+}
+
+.fxm .frebix-unit-label-text {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.fxm .frebix-unit-buttons {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--fxm-surface);
+}
+
+.fxm .frebix-unit-btn {
+    height: 34px;
+    min-width: 48px;
+    min-height: 0;
+    margin: 0;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--fxm-muted);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+.fxm .frebix-unit-btn.active {
+    background: var(--fxm-ink);
+    color: #fff;
+}
+
+.fxm .fxm-form-wrap {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.fxm .fxm-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 24px 28px;
+}
+
+.fxm .fxm-foot {
+    display: flex;
+    gap: 10px;
+    padding: 14px 24px calc(18px + env(safe-area-inset-bottom));
+    background: #fff;
+    box-shadow: 0 -1px 0 var(--fxm-line);
+}
+
+.fxm .fxm-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--fxm-ctl);
+    min-height: 0;
+    margin: 0;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--fxm-r);
+    background: var(--fxm-btn);
+    color: var(--fxm-btn-ink);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    box-shadow: none;
+    cursor: pointer;
+    transition: opacity .15s ease, transform .12s ease;
+}
+
+.fxm .fxm-btn:hover {
+    opacity: .9;
+}
+
+.fxm .fxm-btn:active {
+    transform: scale(.985);
+}
+
+.fxm .fxm-btn[disabled] {
+    opacity: .6;
+    cursor: default;
+}
+
+.fxm .fxm-btn--ghost {
+    flex: 0 0 116px;
+    background: var(--fxm-surface);
+    color: var(--fxm-ink);
+}
+
+.fxm .fxm-btn[hidden] {
+    display: none;
+}
+
+.fxm button:focus-visible,
+.fxm input:focus-visible,
+.fxm select:focus-visible,
+.fxm textarea:focus-visible,
+.fxm .fxm-strip:focus-visible {
+    outline: 3px solid var(--fxm-ink);
+    outline-offset: 2px;
+}
+
+/* Sections, labels, help */
+.fxm .fxm-section {
+    margin: 24px 0 0;
+}
+
+.fxm .fxm-h,
+.fxm fieldset.fxm-section legend {
+    display: block;
+    margin: 0 0 10px;
+    padding: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.fxm fieldset.fxm-section {
+    border: 0;
+    padding: 0;
+    min-width: 0;
+}
+
+.fxm .fxm-label {
+    display: block;
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.fxm .fxm-label .required {
+    color: inherit;
+    text-decoration: none;
+    border: 0;
+}
+
+.fxm .fxm-help {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--fxm-muted);
+}
+
+
+.fxm .fxm-reassure {
+    padding: 14px 16px;
+    border-radius: var(--fxm-r);
+    background: #fff8e1;
+    color: #4a3800;
+    font-size: 14px;
+}
+
+.fxm .frebix-form-message:empty {
+    display: none;
+}
+
+.fxm .frebix-form-message {
+    margin: 16px 0 0;
+    padding: 10px 12px;
+    border-radius: var(--fxm-r);
+    font-size: 14px;
+}
+
+.fxm .frebix-form-message.success {
+    background: #e8f6ee;
+    color: #135c32;
+}
+
+.fxm .frebix-form-message.error {
+    background: #fdecea;
+    color: #8a1c12;
+}
+
+/* Profile picker */
+.fxm .frebix-profile-picker {
+    margin: 0 0 20px;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--fxm-surface);
+}
+
+.fxm .fxm-row + .fxm-row {
+    margin-top: 12px;
+}
+
+.frebix-offcanvas.fxm .fxm-select,
+.frebix-offcanvas.fxm input.fxm-text,
+.frebix-offcanvas.fxm textarea.fxm-text {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px solid var(--fxm-line);
+    border-radius: var(--fxm-r);
+    background: #fff;
+    color: var(--fxm-ink);
+    font: inherit;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.frebix-offcanvas.fxm textarea.fxm-text {
+    min-height: 76px;
+    resize: vertical;
+}
+
+.fxm .fxm-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0 0;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.fxm .fxm-check input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--fxm-ink);
+}
+
+
+/* Number fields: the unit is a sibling in the same box, never on top of the text */
+.fxm .fxm-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px 14px;
+}
+
+.fxm .fxm-field {
+    min-width: 0;
+    margin: 0;
+}
+
+.frebix-offcanvas.fxm .fxm-box {
+    display: flex;
+    align-items: center;
+    height: var(--fxm-ctl);
+    padding: 0 14px;
+    border: 1px solid var(--fxm-line);
+    border-radius: var(--fxm-r);
+    background: #fff;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.frebix-offcanvas.fxm .fxm-box:focus-within {
+    border-color: var(--fxm-ink);
+    box-shadow: 0 0 0 3px rgba(27, 31, 34, .08);
+}
+
+.frebix-offcanvas.fxm .fxm-box.is-invalid {
+    border-color: #c0392b;
+}
+
+.frebix-offcanvas.fxm .fxm-box input.frebix-input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--fxm-ink);
+    font: inherit;
+    font-size: 17px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.frebix-offcanvas.fxm .fxm-box input.frebix-input::-webkit-inner-spin-button,
+.frebix-offcanvas.fxm .fxm-box input.frebix-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.frebix-offcanvas.fxm .fxm-box .frebix-unit {
+    flex: none;
+    padding-left: 8px;
+    font-size: 14px;
+    color: var(--fxm-muted);
+    pointer-events: none;
+}
+
+/* Dress form drawing */
+.fxm .fxm-figure .fxm-form {
+    fill: #fff;
+}
+
+.fxm .fxm-figure .fxm-stand {
+    fill: #cfd3d8;
+}
+
+.fxm .fxm-figure .fxm-line path {
+    fill: none;
+    stroke: #b8bcc3;
+    stroke-width: 1.5;
+    stroke-dasharray: 3 4;
+    stroke-linecap: round;
+    transition: stroke .2s ease, stroke-width .2s ease;
+}
+
+.fxm .fxm-figure .fxm-line.is-done path {
+    stroke: var(--fxm-ink);
+    stroke-dasharray: none;
+}
+
+.fxm .fxm-figure .fxm-line.is-on path {
+    stroke: var(--fxm-tape);
+    stroke-width: 4;
+    stroke-dasharray: none;
+}
+
+.fxm .fxm-figbox {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 4px 0 22px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: var(--fxm-surface);
+}
+
+.fxm .fxm-figbox .fxm-figure {
+    flex: none;
+    width: 96px;
+    height: 154px;
+}
+
+.fxm .fxm-how b {
+    display: block;
+    font-weight: 700;
+    margin: 0 0 4px;
+    font-size: 17px;
+    letter-spacing: -.01em;
+}
+
+.fxm .fxm-how span {
+    display: block;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.fxm .fxm-steps,
+.fxm .fxm-steps-intro {
+    display: none;
+}
+
+/* ---------------------------------------------------------------- Dress form */
+
+.fxm--dressform .fxm-field .fxm-help {
+    display: none; /* the how-to shows beside the figure for the field in focus */
+}
+
+.fxm--dressform:not(.has-figure) .fxm-field .fxm-help {
+    display: block;
+}
+
+
+/* ---------------------------------------------------------------- Phones: a bottom sheet */
+
+@media (max-width: 600px) {
+    .frebix-offcanvas.fxm {
+        top: auto;
+        bottom: 0;
+        width: 100%;
+        height: auto;
+        max-height: calc(100vh - 40px);
+        max-height: calc(100dvh - 24px);
+        border-radius: 18px 18px 0 0;
+        transform: translateY(100%);
+        box-shadow: 0 -20px 50px rgba(0, 0, 0, .2);
+    }
+
+    .frebix-offcanvas.fxm::before {
+        content: "";
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        width: 40px;
+        height: 5px;
+        margin-left: -20px;
+        border-radius: 9px;
+        background: #c9ccd1;
+        z-index: 2;
+    }
+
+    .fxm .fxm-head {
+        padding: 24px 18px 10px;
+    }
+
+    .fxm .fxm-bar {
+        padding: 0 18px 10px;
+    }
+
+    .fxm .fxm-body {
+        padding: 4px 18px 22px;
+    }
+
+    .fxm .fxm-foot {
+        padding: 12px 18px calc(14px + env(safe-area-inset-bottom));
+    }
+
+    .fxm .fxm-fields {
+        gap: 16px 12px;
+    }
+
+
+    .fxm-choice .fxm-choice-opts {
+        gap: 8px;
+    }
+
+    .fxm-choice button.fxm-opt {
+        padding: 12px;
+    }
+}
+
+@keyframes fxm-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .frebix-offcanvas.fxm,
+    .frebix-offcanvas.fxm.active,
+    .frebix-offcanvas-overlay,
+    .fxm *,
+    .fxm-choice * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* Visually hidden, but read by screen readers */
+.fxm-sr {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ---------------------------------------------------------------- My account > My measurements */
+
+.frebix-account-set {
+    margin-bottom: 28px;
+}
+
+.frebix-account-default {
+    font-size: 12px;
+    font-weight: 500;
+    margin-left: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #f0f0f0;
+}
+
+.frebix-account-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
